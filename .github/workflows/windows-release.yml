@@ -1,0 +1,125 @@
+name: Build and publish HebrewInk Windows
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'source/**'
+      - '.github/workflows/windows-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hebrewink-windows-release
+  cancel-in-progress: false
+env:
+  RELEASE_TAG: v0.1.0
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check Python sources and build Windows launcher
+        shell: pwsh
+        run: |
+          python -m compileall -q source/payload
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem source/payload -Directory -Recurse -Filter __pycache__ | Remove-Item -Recurse -Force
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $env:GOOS='windows'
+          $env:GOARCH='amd64'
+          $env:CGO_ENABLED='0'
+          Push-Location source
+          go build -trimpath -ldflags="-s -w -H windowsgui" -o ../dist/HebrewInk-Setup.exe main.go
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Pop-Location
+          $bytes=[IO.File]::ReadAllBytes((Resolve-Path dist/HebrewInk-Setup.exe))
+          if ($bytes[0] -ne 77 -or $bytes[1] -ne 90) { throw 'Invalid Windows executable' }
+          New-Item -ItemType Directory -Force package | Out-Null
+          Copy-Item dist/HebrewInk-Setup.exe package/
+          Copy-Item source/payload/README-HE.txt package/
+          Copy-Item TESTS.txt package/
+          Copy-Item source package/source -Recurse
+          Compress-Archive -Path package/* -DestinationPath dist/HebrewInk-Windows.zip -Force
+          Get-ChildItem dist -File | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: HebrewInk-Windows-x64
+          path: dist/*
+      - name: Publish Windows prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference=$false
+          gh release view $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "HebrewInk v0.1.0 | כתב ברור" --prerelease --notes "Windows x64 preview. Setup requires internet once; after setup recognition is local. The portable package is prepared and tested in a separate job. Non-commercial use of model weights; see repository README." dist/HebrewInk-Setup.exe dist/HebrewInk-Windows.zip dist/SHA256SUMS.txt
+          } else {
+            gh release upload $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --clobber dist/HebrewInk-Setup.exe dist/HebrewInk-Windows.zip dist/SHA256SUMS.txt
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  offline:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: HebrewInk-Windows-x64
+          path: built
+      - name: Prepare standalone offline runtime
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force portable/HebrewInk | Out-Null
+          Copy-Item source/payload/* portable/HebrewInk/ -Recurse
+          Copy-Item built/HebrewInk-Setup.exe portable/HebrewInk/
+          $prepared=(Resolve-Path portable/HebrewInk).Path
+          Push-Location
+          try { & "$prepared/Setup.ps1" -PrepareOnly } finally { Pop-Location }
+          if ($LASTEXITCODE -ne 0 -or !(Test-Path "$prepared/ready.flag")) { throw 'Offline preparation failed' }
+      - name: Run actual Windows OCR and DOCX smoke test
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM='offscreen'
+          & portable/HebrewInk/runtime/python.exe source/smoke_test.py portable/HebrewInk
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package portable app with models and private runtime
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release | Out-Null
+          # 7-Zip supports files over PowerShell Compress-Archive's 2 GB limit.
+          Push-Location portable
+          & 7z a -tzip -mx=1 ../release/HebrewInk-Offline-Windows-x64.zip HebrewInk
+          Pop-Location
+          if ($LASTEXITCODE -ne 0) { throw 'ZIP creation failed' }
+          & 7z t release/HebrewInk-Offline-Windows-x64.zip
+          if ($LASTEXITCODE -ne 0) { throw 'ZIP verification failed' }
+          if ((Get-Item release/HebrewInk-Offline-Windows-x64.zip).Length -ge 1900000000) {
+            # GitHub release assets have a 2 GiB limit. Split the archive as standard 7-Zip volumes.
+            Remove-Item release/HebrewInk-Offline-Windows-x64.zip
+            Push-Location portable
+            & 7z a -t7z -mx=1 -v1800m ../release/HebrewInk-Offline-Windows-x64.7z HebrewInk
+            Pop-Location
+            if ($LASTEXITCODE -ne 0) { throw 'Split archive creation failed' }
+            & 7z t release/HebrewInk-Offline-Windows-x64.7z.001
+            if ($LASTEXITCODE -ne 0) { throw 'Split archive verification failed' }
+          }
+          Get-ChildItem release -File | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content release/OFFLINE-SHA256SUMS.txt -Encoding ascii
+      - name: Publish verified offline package
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $assets=@(Get-ChildItem release -File | ForEach-Object FullName)
+          gh release upload $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --clobber @assets
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

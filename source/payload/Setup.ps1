@@ -54,6 +54,6 @@ try {
 } catch {
     Write-Host ("ERROR: " + $_.Exception.Message) -ForegroundColor Red
     Write-Host 'Run the launcher again to retry. If torch DLL loading fails, install Microsoft VC++ Redistributable x64.'
-    Read-Host 'Press Enter to close'
+    if(-not $PrepareOnly){Read-Host 'Press Enter to close'}
     exit 1
 }
