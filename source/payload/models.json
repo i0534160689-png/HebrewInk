@@ -1,0 +1,176 @@
+[
+  {
+    "path": "mishkefet/README.md",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/README.md",
+    "bytes": 14627,
+    "sha256": "8b978a389c9aecc2d03871df7a842ce848dd303681030e82059b2c537f640a5c"
+  },
+  {
+    "path": "mishkefet/charset.json",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/charset.json",
+    "bytes": 1509,
+    "sha256": "d215a5b60605f29294c18f1d7993b0684302e38d4205332e38f408c56c0db463"
+  },
+  {
+    "path": "mishkefet/mishkefet-v1.pt",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/mishkefet-v1.pt",
+    "bytes": 120864761,
+    "sha256": "0dfb82e440ebfa9dd61f562ad36a83ec41c23904eacd96623c3bd8f6fd850b88"
+  },
+  {
+    "path": "mishkefet/hebrew_char6.pkl",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebrew_char6.pkl",
+    "bytes": 28241531,
+    "sha256": "60e6b974e797c74e2c543b27bfe1f9b02e8e8960594cfde7dc452553e4be2161"
+  },
+  {
+    "path": "mishkefet/hebrew_words.pkl",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebrew_words.pkl",
+    "bytes": 3796006,
+    "sha256": "39f8ed30114125d53a47d4c383e48338bd5f8ffce21ae981e5fd7f99ade08874"
+  },
+  {
+    "path": "mishkefet/hebocr/__init__.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "mishkefet/hebocr/charset.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/charset.py",
+    "bytes": 4320,
+    "sha256": "bf08cc9cab4b2fc68a84288f50253b05825bdcc3502ccf6961b3620d46d0133c"
+  },
+  {
+    "path": "mishkefet/hebocr/data/__init__.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/data/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "mishkefet/hebocr/data/transforms.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/data/transforms.py",
+    "bytes": 15966,
+    "sha256": "80b3b9c1845af965ba9a85a949a3be0cc2e345f03af44f500c10a6a96f760980"
+  },
+  {
+    "path": "mishkefet/hebocr/decode.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/decode.py",
+    "bytes": 7204,
+    "sha256": "2cee28d35050d6c84749508b561b7005edec7549c72bd0b5dac5934f610d336b"
+  },
+  {
+    "path": "mishkefet/hebocr/lm.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/lm.py",
+    "bytes": 4238,
+    "sha256": "cd19ee9c387776b535674fa538a1593cb5b2130a15f5dc939dc4fb59ef2ba0e0"
+  },
+  {
+    "path": "mishkefet/hebocr/models/__init__.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/models/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "mishkefet/hebocr/models/htr_vt.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/models/htr_vt.py",
+    "bytes": 8837,
+    "sha256": "9963fb286a66c73fc036175250fe19f26fe2b4353f5b9fb999662f83b909efc7"
+  },
+  {
+    "path": "mishkefet/hebocr/models/trocr_ctc.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/models/trocr_ctc.py",
+    "bytes": 5987,
+    "sha256": "01a8082d5ae56e5a52275a8ea9dbb53e0caec8ddd8b27d4454e2d3a9de307b29"
+  },
+  {
+    "path": "mishkefet/hebocr/normalize.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/normalize.py",
+    "bytes": 3083,
+    "sha256": "0774fb1f0b480c95f58308b53765aaa0629a6f3482d8db8b417ff162d073daf9"
+  },
+  {
+    "path": "mishkefet/hebocr/page/__init__.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/page/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "mishkefet/hebocr/page/segment.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/page/segment.py",
+    "bytes": 15649,
+    "sha256": "044109a33950fd56991125ef8a5577550d6dbbef4c16bd0735ca7155fca7d9e9"
+  },
+  {
+    "path": "mishkefet/hebocr/recognize.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/recognize.py",
+    "bytes": 9143,
+    "sha256": "d11f9a39298671da6d8830a6fb0a72660f1a4303b80a111956bc2aa9ceeb7c4a"
+  },
+  {
+    "path": "mishkefet/hebocr/wordlm.py",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1/resolve/16380452d62839f369c36f17312c94d5d1af1768/hebocr/wordlm.py",
+    "bytes": 5806,
+    "sha256": "ee01449ed5d9c8c9b879356cea6ebe346084282a66c00701cfcf8fae72066688"
+  },
+  {
+    "path": "exp35/README.md",
+    "url": "https://huggingface.co/cyttic/exp35-htr-large/resolve/4959f7000693ad25cff2590c7508c2b081d853e9/README.md",
+    "bytes": 4207,
+    "sha256": "aa9eaa7e776382b9a0af6daa72993d882ec2611396cca58189c1f903dda5a704"
+  },
+  {
+    "path": "exp35/charlm.py",
+    "url": "https://huggingface.co/cyttic/exp35-htr-large/resolve/4959f7000693ad25cff2590c7508c2b081d853e9/charlm.py",
+    "bytes": 9118,
+    "sha256": "ebade85ac1fdd171dc528c269dc4c865bd62324efb7529c8fd1acedc101c7f22"
+  },
+  {
+    "path": "exp35/charset.json",
+    "url": "https://huggingface.co/cyttic/exp35-htr-large/resolve/4959f7000693ad25cff2590c7508c2b081d853e9/charset.json",
+    "bytes": 1907,
+    "sha256": "620cec668f872e4a34960b4d04a0b63c4e633bf491756418ec44afba0f00e1df"
+  },
+  {
+    "path": "exp35/ctc_decode.py",
+    "url": "https://huggingface.co/cyttic/exp35-htr-large/resolve/4959f7000693ad25cff2590c7508c2b081d853e9/ctc_decode.py",
+    "bytes": 4586,
+    "sha256": "1719a944825d879ab29fc72cde8deae8c635b7c445d916a40312248269918825"
+  },
+  {
+    "path": "exp35/encoder_config.json",
+    "url": "https://huggingface.co/cyttic/exp35-htr-large/resolve/4959f7000693ad25cff2590c7508c2b081d853e9/encoder_config.json",
+    "bytes": 374,
+    "sha256": "5e308f7cd0c63740aabf5ec2b172c83f22ede64e55fdaa82cd650ed5885a0f6a"
+  },
+  {
+    "path": "exp35/hebrew_line_ocr.py",
+    "url": "https://huggingface.co/cyttic/exp35-htr-large/resolve/4959f7000693ad25cff2590c7508c2b081d853e9/hebrew_line_ocr.py",
+    "bytes": 5750,
+    "sha256": "555a3e0dd6471e1fdd24ca2b67960ec2fa3f9ad056da96fb0d8206d18d678826"
+  },
+  {
+    "path": "exp35/lm/heb_char6_kn.json",
+    "url": "https://huggingface.co/cyttic/exp35-htr-large/resolve/4959f7000693ad25cff2590c7508c2b081d853e9/lm/heb_char6_kn.json",
+    "bytes": 268,
+    "sha256": "77878814f3a2b55a7a414a2af081e1f14e5aab084ab7164a7f303dfa8c0b04a8"
+  },
+  {
+    "path": "exp35/lm/heb_char6_kn.npz",
+    "url": "https://huggingface.co/cyttic/exp35-htr-large/resolve/4959f7000693ad25cff2590c7508c2b081d853e9/lm/heb_char6_kn.npz",
+    "bytes": 18467161,
+    "sha256": "c08247a90a86b322861daca6b9f270b0f625a87e803d01e21536b95adcd2308a"
+  },
+  {
+    "path": "exp35/model.safetensors",
+    "url": "https://huggingface.co/cyttic/exp35-htr-large/resolve/4959f7000693ad25cff2590c7508c2b081d853e9/model.safetensors",
+    "bytes": 1256915560,
+    "sha256": "f1b6191b4971f2bbd8187db8c7ba0ffc01919e3b382a10d2ec60973b9a5a04a8"
+  },
+  {
+    "path": "exp35/modeling.py",
+    "url": "https://huggingface.co/cyttic/exp35-htr-large/resolve/4959f7000693ad25cff2590c7508c2b081d853e9/modeling.py",
+    "bytes": 4047,
+    "sha256": "284a5b71bf5826a9f2f0cbacaba4864da6a7e1be7ad501d5902ce3c26bca29e3"
+  }
+]

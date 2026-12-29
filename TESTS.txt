@@ -1,0 +1,21 @@
+Tested on Linux x86_64, CPython 3.12, CPU Torch 2.9.1, Transformers 5.27.1.
+Official benchmark dataset download returned HTTP 401, so published CER
+figures are not independently reproduced.
+
+Smoke test: three strings were drawn with Gveret Levin (handwriting-style
+computer font), not real handwriting. Single-line test:
+Expected: שלום וברכה לכל החברים
+Mishkefet: שלום וברכה לכל החברים ה
+EXP35: שלום וברכה לכל החברים
+Expected: היום אנחנו לומדים כתב יד בעברית
+Mishkefet: היום אנחנו לומדים כתב יד בעברית ה
+EXP35: היום אנחנו לומדים כתב יד בעברית
+Expected: מחר ניפגש בשעה טובה
+Mishkefet: מחר נפגש בשעה טובה ב
+EXP35: מחר ניפגש בשעה טובה
+
+Page test: same three strings on a single-column synthetic page.
+Updated segmentation produced 3 line crops. Both models inferred all 3;
+Mishkefet omitted a yod in ניפגש, EXP35 returned all 3 strings accurately.
+Qt offscreen startup and Word .docx with RTL paragraph XML tested.
+Windows PE32+ executable cross-compiled; not executed on Windows.
