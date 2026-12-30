@@ -3,6 +3,8 @@ import os,sys,tempfile,re
 from pathlib import Path
 from zipfile import ZipFile
 from xml.etree import ElementTree
+sys.stdout.reconfigure(encoding='utf-8',errors='backslashreplace')
+sys.stderr.reconfigure(encoding='utf-8',errors='backslashreplace')
 root=Path(sys.argv[1]).resolve()
 sys.path.insert(0,str(root))
 os.environ['QT_QPA_PLATFORM']='offscreen'
